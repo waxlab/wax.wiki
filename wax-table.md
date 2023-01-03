@@ -1,7 +1,8 @@
 
 
-# wax.table - extension to Lua standard table package
+# wax.table
 
+Extends Lua standard library table module..
 
 ###### wax.table.tostring
 - **`wax.table.tostring(t: table) : string`**

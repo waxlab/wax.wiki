@@ -1,7 +1,8 @@
 
 
-# wax.json - JSON handling.
+# wax.json
 
+Create and parse JSON file to/from Lua tables.
 
 ```lua
   local json = require 'wax.json'

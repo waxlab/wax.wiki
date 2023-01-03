@@ -1,9 +1,13 @@
 
 
-# wax - Wax Lua package core functionalities
+# wax
 
+Core functionalities to wax.Wax Lua package core functionalities
+Basic require:
 
-## Functions
+```lua
+  local wax = require "wax"
+```
 
 
 ###### wax.similar

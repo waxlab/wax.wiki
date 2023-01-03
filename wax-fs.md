@@ -1,9 +1,9 @@
 
 
-# wax.fs - Filesystem handling
+# wax.fs
 
-This module contains filesystem related functions to list,
-retrieve info of files as well as filename handling helpers
+Filesystem handling library to list, create, remove, set and get
+permissions of files and directorie.
 
 ## Basic usage
 

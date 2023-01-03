@@ -1,7 +1,8 @@
 
 
-# wax.arg - Argument parsing
+# wax.arg
 
+Command line argument parsing
 
 Different from the C `getopt()` or the GNU convention, `wax.getopt`
 looks for a simpler way of handling command line arguments.

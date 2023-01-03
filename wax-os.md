@@ -1,12 +1,11 @@
 
 
-## wax.os
+# wax.os
 
-Operating system actions access
-TODO: this module should be an overload on the default os.module
-i.e. It should have a metatable after all functions are defined.
-So wax.os.getenv = os.getenv
-wax.os.setenv = wax.os.extension.setenv (FROM C)
+Operating system related library.
+
+This library contains functions related to specific OS actions that
+are not related to user handling or filesystem.
 
 ###### wax.os.exec
 - **`wax.os.exec(command:string [, argv: string list]) : errorstr`**
@@ -14,6 +13,14 @@ wax.os.setenv = wax.os.extension.setenv (FROM C)
 
 
 ```lua
+  --|
+  --| When you call `wax.os.exec()` the current program will be replaced by the
+  --| `command` you specified (so you cant retrieve any return of this function).
+  --| If the specified `command` cannot be started, the function returns a
+  --| descriptive error string.
+  --|
+  --| It is tested under the Lua REPL. Use it carefully as it can break the
+  --| host program when using Lua as a scripting extension.
   do
   --{
   wax.os.exec('bash',{"-c", "ls -la /dev/null > /dev/null 2>&1"} )

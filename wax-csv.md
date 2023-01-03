@@ -1,10 +1,12 @@
 
 
-# wax.csv - CSV handling
+# wax.csv
 
+CSV handlers. Writes Lua tables to CSV and reads CSV through
+iterators.
 
 ###### wax.csv.open
-- **`wax.csv.open(file, mode: string [, sep: string, quo: string]) : csvdata | ( nil, string )`**
+- **`wax.csv.open(file, mode:string [,sep, quo:string]) : CsvData | (nil, string)`**
 
 
 Open a CSV file and returns its handler.
@@ -18,44 +20,25 @@ There are two optional parameters:
 * `quo` indicates the quoting character to be used (default `"`)
 
 This function returns `csvdata` userdata on success, or `nil` and a message
-on error. See `wax.csv.irecords()`, `wax.csv.records()` and
+on error. See `wax.csv.lists()`, `wax.csv.records()` and
 `wax.csv.write()` for examples.
 
-###### wax.csv.irecords
-- **`wax.csv.irecords( csvdata ) : iterator()`**
-- **`csvdata:irecords() : iterator()`**
+###### wax.csv.lists
+- **`wax.csv.lists( csvdata ) : iterator()`**
+- **`csvdata:lists() : iterator()`**
 
 
-Return iterator function to retrieve csv records as Lua index/value tables
-(tables indexed by number position of csv columns)
+Return an iterator that retrieves each csv line as a list of values.
 
+It provides a flexible way to get values when CSV has different number of
+values in each line.
 
-###### wax.csv.records
-- **`wax.csv.records(csvdata [, head: list]) : iterator()`**
-- **`csvdata:records([head: list]) : iterator()`**
-
-
-Return an iterator function retrieve csv records as Lua key/value tables.
-
-The first CSV record is used by default as field names when using this
-function and so it is not retrieved by the iterator as a result record.
-
-When the optional `head` list of strings is specified, then its values are used as
-field names and the first CSV record is retrieved as result record like
-any subsequent record.
-When a value or header is not found to its counterpart then the value is
-not added to the retrieved record table.
-
-###### csvdata
-- **`csvdata:write(values: list)`**
-
-
-Writes a list into file respecting the separator. It not checks for the
-amount of items on the list, so take care on nil values.
-
-###### csvdata
-- **`csvdata:close() : boolean`**
-
-
-Try to close a not closed csvdata handler. It returns true on success or
-false on an already closed handler
+```lua
+    local csv = require 'wax.csv'
+    local csvh = csv.open(file,'r')
+    local res = {}
+    for list in csvh:lists() do
+      assert(#list > 0)
+      res[#res+1] = list
+    end
+```

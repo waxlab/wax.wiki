@@ -2,11 +2,12 @@
 
 --------
 
-- [wax.arg - Argument parsing](wax-arg)
-- [wax.csv - CSV handling](wax-csv)
-- [wax.fs - Filesystem handling](wax-fs)
+- [wax.arg](wax-arg)
+- [wax.csv](wax-csv)
+- [wax.fs](wax-fs)
 - [wax.html - HTML handling](wax-html)
-- [wax.json - JSON handling.](wax-json)
-- [wax.table - extension to Lua standard table package](wax-table)
-- [wax.template - Simple Lua embedded strings](wax-template)
-- [wax - Wax Lua package core functionalities](wax)
+- [wax.json](wax-json)
+- [wax.os](wax-os)
+- [wax.table](wax-table)
+- [wax.template](wax-template)
+- [wax](wax)
