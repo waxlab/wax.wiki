@@ -1,6 +1,6 @@
 
 
-# wax.html - HTML handling
+# wax.html
 
 
 ###### wax.html.encode
