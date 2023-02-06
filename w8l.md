@@ -20,8 +20,8 @@ that it is a explanation on a prefix.
 
 
 Register module functions.
-  - Lua 5.1 : `luaL_register`
-  - Lua 5.2+: `luaL_newlib`
+	- Lua 5.1 : `luaL_register`
+	- Lua 5.2+: `luaL_newlib`
 
 
 

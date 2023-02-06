@@ -22,41 +22,41 @@ TODO: This function is to be placed in a test module.
 
 ```lua
 
-    -- Behaves like `==` for numbers, strings, booleans, userdata and functions.
-    assert( wax.similar("hi", "hi") )
-    assert( not wax.similar("Hi", "hi") )
-    assert( wax.similar(10, 10.0) )
-    assert( wax.similar(false, false) )
-    assert( not wax.similar(true, false) )
-    assert( not wax.similar(false, nil) )
+  	-- Behaves like `==` for numbers, strings, booleans, userdata and functions.
+  	assert( wax.similar("hi", "hi") )
+  	assert( not wax.similar("Hi", "hi") )
+  	assert( wax.similar(10, 10.0) )
+  	assert( wax.similar(false, false) )
+  	assert( not wax.similar(true, false) )
+  	assert( not wax.similar(false, nil) )
 
-    local ud1, ud2 = io.open('/dev/null'), io.open('/dev/null')
-    assert( type(ud1) == type(ud2) and wax.similar(ud1, ud2) == (ud1 == ud2) )
+  	local ud1, ud2 = io.open('/dev/null'), io.open('/dev/null')
+  	assert( type(ud1) == type(ud2) and wax.similar(ud1, ud2) == (ud1 == ud2) )
 
-    local f1, f2 = function() end, function() end
-    assert( f1 ~= f2 and not wax.similar(f1,f2))
+  	local f1, f2 = function() end, function() end
+  	assert( f1 ~= f2 and not wax.similar(f1,f2))
 
-    -- Tables and functions are not compared by their pointer like in `==` but by
-    -- their internal value.
-    local t1, t2 = {}, {}
-    assert( (t1 == t2) == false )
-    assert( wax.similar(t1,t2) == true)
+  	-- Tables and functions are not compared by their pointer like in `==` but by
+  	-- their internal value.
+  	local t1, t2 = {}, {}
+  	assert( (t1 == t2) == false )
+  	assert( wax.similar(t1,t2) == true)
 
-    -- To be similar, both tables need to share the same metatable
-    setmetatable(t1,{})
-    setmetatable(t2,{})
-    assert( wax.similar(t1, t2) == false)
+  	-- To be similar, both tables need to share the same metatable
+  	setmetatable(t1,{})
+  	setmetatable(t2,{})
+  	assert( wax.similar(t1, t2) == false)
 
-    setmetatable(t2,getmetatable(t1))
-    assert( wax.similar(t1, t2) == true)
+  	setmetatable(t2,getmetatable(t1))
+  	assert( wax.similar(t1, t2) == true)
 
-    -- The test of similarity extends deeply (be careful with circular references)
-    t1 = { a = {1,2,3}, '', 10.0, {true} }
-    t2 = { a = {1,2,3}, '', 10, {true} }
-    assert( wax.similar(t1, t2) )
+  	-- The test of similarity extends deeply (be careful with circular references)
+  	t1 = { a = {1,2,3}, '', 10.0, {true} }
+  	t2 = { a = {1,2,3}, '', 10, {true} }
+  	assert( wax.similar(t1, t2) )
 
-    t2 = { a = {1,2,3}, '', 10, {true}, c={} }
-    assert( not wax.similar(t1, t2) )
+  	t2 = { a = {1,2,3}, '', 10, {true}, c={} }
+  	assert( not wax.similar(t1, t2) )
 ```
 
 
@@ -67,13 +67,13 @@ TODO: This function is to be placed in a test module.
 Load the string chunk `chunk` as a function using `envt` table as environment
 
 ```lua
-    local env = {}
-    local fn, err = wax.load([[myvar = { key = "value" }]], env )
-    assert(fn() == nil, err == nil)  -- Function does not return anything
-    assert(env.myvar.key == "value") -- But its environment is affected
+  	local env = {}
+  	local fn, err = wax.load([[myvar = { key = "value" }]], env )
+  	assert(fn() == nil, err == nil)  -- Function does not return anything
+  	assert(env.myvar.key == "value") -- But its environment is affected
 
-    local fn, err = wax.load([[ return myvar.key .. myvar.key ]], env )
-    assert(fn() == 'valuevalue')
+  	local fn, err = wax.load([[ return myvar.key .. myvar.key ]], env )
+  	assert(fn() == 'valuevalue')
 ```
 
 
@@ -84,10 +84,10 @@ Load the string chunk `chunk` as a function using `envt` table as environment
 Does the same as the `wax.load` but loading from a file instead.
 
 ```lua
-    local env = {}
-    local fn, err = wax.loadfile(luafile, env)
-    assert(fn() == 'returned value')
-    assert(env.somevar == 'some value')
+  	local env = {}
+  	local fn, err = wax.loadfile(luafile, env)
+  	assert(fn() == 'returned value')
+  	assert(env.somevar == 'some value')
 ```
 
 
@@ -112,5 +112,5 @@ Returns the full path for the current script file
 where it was called.
 
 ```lua
-    assert(wax.scriptfile():match('test/wax.lua$'))
+  	assert(wax.scriptfile():match('test/wax.lua$'))
 ```

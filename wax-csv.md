@@ -26,17 +26,17 @@ would add overcomplexity to the module while Lua already is simple and
 sufficient to make it easy:
 
 ```lua
-    local file = os.tmpname()
-    local fh = io.open(file,'w')
+  	local file = os.tmpname()
+  	local fh = io.open(file,'w')
 
-    local header = '%q,%q,%q,%q,%q\n'
-    local record = '%q,%s,%s,%s,%s\n'
+  	local header = '%q,%q,%q,%q,%q\n'
+  	local record = '%q,%s,%s,%s,%s\n'
 
-    fh:write (header:format('Planet','Moons','Mass','Aphelion','Perihelion') )
-    fh:write (record:format('Earth', 1, 1.0, 1.01, 0.98))
-    fh:write (record:format('Mars',  2, 0.1, 1.66, 1.38))
-    fh:write (record:format('Venus', 0, 0.8, 0.72, 0.72))
-    fh:close()
+  	fh:write (header:format('Planet','Moons','Mass','Aphelion','Perihelion') )
+  	fh:write (record:format('Earth', 1, 1.0, 1.01, 0.98))
+  	fh:write (record:format('Mars',  2, 0.1, 1.66, 1.38))
+  	fh:write (record:format('Venus', 0, 0.8, 0.72, 0.72))
+  	fh:close()
 ```
 
 
@@ -51,58 +51,58 @@ The usage flow of CSV files with `wax.csv` consists in:
 - Close the handler.
 
 ```lua
-    -- Opening the file. Default is `,` as separator and `"` as quoting.
-    local csv = require 'wax.csv'
-    local handler = csv.open(file)
+  	-- Opening the file. Default is `,` as separator and `"` as quoting.
+  	local csv = require 'wax.csv'
+  	local handler = csv.open(file)
 
-    -- Reads each row of CSV as a list (indexed values)
-    local lists = {}
+  	-- Reads each row of CSV as a list (indexed values)
+  	local lists = {}
 
-    for list in handler:lists() do
-      lists[#lists+1] = list
-    end
+  	for list in handler:lists() do
+  		lists[#lists+1] = list
+  	end
 
-    assert(lists[1][1] == 'Planet' and lists[1][5] == 'Perihelion')
-    assert(lists[2][1] == 'Earth'  and lists[2][4] == '1.01')
-    assert(lists[4][1] == 'Venus'  and lists[4][3] == '0.8')
+  	assert(lists[1][1] == 'Planet' and lists[1][5] == 'Perihelion')
+  	assert(lists[2][1] == 'Earth'  and lists[2][4] == '1.01')
+  	assert(lists[4][1] == 'Venus'  and lists[4][3] == '0.8')
 
-    -- Reads each row of CSV as a record (key/value tables)
-    -- using the first record row as the keys
-    local records = {}
+  	-- Reads each row of CSV as a record (key/value tables)
+  	-- using the first record row as the keys
+  	local records = {}
 
-    for rec in handler:records() do
-      records[#records+1] = rec
-    end
+  	for rec in handler:records() do
+  		records[#records+1] = rec
+  	end
 
-    assert(records[1].Planet == 'Earth')
-    assert(records[2].Planet == 'Mars')
-    assert(records[3].Planet == 'Venus')
+  	assert(records[1].Planet == 'Earth')
+  	assert(records[2].Planet == 'Mars')
+  	assert(records[3].Planet == 'Venus')
 
-    assert(records[1].Perihelion == '0.98')
-    assert(records[2].Perihelion == '1.38')
-    assert(records[3].Perihelion == '0.72')
+  	assert(records[1].Perihelion == '0.98')
+  	assert(records[2].Perihelion == '1.38')
+  	assert(records[3].Perihelion == '0.72')
 
-    -- Reads each row of CSV as a record, but we specify which will be
-    -- the keys of resulting record.
-    local res = {}
-    local headers = {
-      'body','sat','weight','max dist','min dist'
-    }
+  	-- Reads each row of CSV as a record, but we specify which will be
+  	-- the keys of resulting record.
+  	local res = {}
+  	local headers = {
+  		'body','sat','weight','max dist','min dist'
+  	}
 
-    for rec in handler:records(headers) do
-      res[#res+1] = rec
-    end
+  	for rec in handler:records(headers) do
+  		res[#res+1] = rec
+  	end
 
-    assert(res[1].body == 'Planet')
-    assert(res[2].body == 'Earth')
-    assert(res[1]['min dist'] == 'Perihelion')
-    assert(res[2]['min dist'] == '0.98')
+  	assert(res[1].body == 'Planet')
+  	assert(res[2].body == 'Earth')
+  	assert(res[1]['min dist'] == 'Perihelion')
+  	assert(res[2]['min dist'] == '0.98')
 
-    -- Finally we close the handler.
-    assert(handler:close() == true)
+  	-- Finally we close the handler.
+  	assert(handler:close() == true)
 
-    -- But it will give no error trying to close again
-    assert(handler:close() == false)
+  	-- But it will give no error trying to close again
+  	assert(handler:close() == false)
 ```
 
 
@@ -119,32 +119,32 @@ as quoting.
 Example:
 
 ```lua
-    -- We create the example file
-    local file = os.tmpname()
-    local fh = io.open(file,'w')
-    local record = '%s\t%s\t%s\n'
+  	-- We create the example file
+  	local file = os.tmpname()
+  	local fh = io.open(file,'w')
+  	local record = '%s\t%s\t%s\n'
 
-    fh:write( record:format('Planet','Moons','Nickname') )
-    fh:write( record:format('Earth', 1, '"Blue Marble"') )
-    fh:write( record:format('Mars',  2, '"Morning Star"') )
-    fh:write( record:format('Venus', 0, '"Red Planet"') )
-    fh:close()
+  	fh:write( record:format('Planet','Moons','Nickname') )
+  	fh:write( record:format('Earth', 1, '"Blue Marble"') )
+  	fh:write( record:format('Mars',  2, '"Morning Star"') )
+  	fh:write( record:format('Venus', 0, '"Red Planet"') )
+  	fh:close()
 
-    -- Now we retrieve the data from the example file
-    local csv = require 'wax.csv'
-    local handler = csv.open(file, '\t','\0')
-    local res = {}
-    for rec in handler:records() do
-      res[#res+1] = rec
-    end
+  	-- Now we retrieve the data from the example file
+  	local csv = require 'wax.csv'
+  	local handler = csv.open(file, '\t','\0')
+  	local res = {}
+  	for rec in handler:records() do
+  		res[#res+1] = rec
+  	end
 
-    assert(res[1].Planet   == 'Earth')
-    assert(res[2].Moons    == '2')
-    assert(res[3].Nickname == '"Red Planet"') -- preserved quotes
+  	assert(res[1].Planet   == 'Earth')
+  	assert(res[2].Moons    == '2')
+  	assert(res[3].Nickname == '"Red Planet"') -- preserved quotes
 
-    -- Clean the house...
-    assert(handler:close())
-    os.remove(file)
+  	-- Clean the house...
+  	assert(handler:close())
+  	os.remove(file)
 ```
 
 
@@ -152,7 +152,7 @@ Example:
 
 
 ###### wax.csv.open
-- **`wax.csv.open(file [,sep, quo:string]) : CsvHandler | (nil, string)`**
+- **`wax.csv.open(file [,sep, quo:string]) : waxCsv | (nil, string)`**
 
 
 Open a CSV file and returns its handler.
@@ -164,18 +164,18 @@ There are two optional parameters:
 Once you call this function all subsequent functions on the handler will
 respect the choosen separator `sep` and quoting `quo`.
 
-This function returns `CsvHandler` userdata on success, or `nil` and a
+This function returns `waxCsv` userdata on success, or `nil` and a
 descriptive message on error.
 See `wax.csv.lists()`, `wax.csv.records()` for examples.
 
 ###### wax.csv.lists
-- **`wax.csv.lists( CsvHandler ) : iterator()`**
-- **`CsvHandler:lists() : iterator()`**
+- **`wax.csv.lists( waxCsv ) : iterator()`**
+- **`waxCsv:lists() : iterator()`**
 
 
 Returns an iterator that retrieves each csv line as a list of values.
 
-Each time you call this function in an opened CsvHandler the file is
+Each time you call this function in an opened waxCsv the file is
 reopened and position set at its beginning.
 
 It provides a flexible way to get values when CSV has different number of
@@ -183,8 +183,8 @@ values in each line.
 
 
 ###### wax.csv.records
-- **`wax.csv.records(CsvHandler [, head: list]) : iterator()`**
-- **`CsvHandler:records([head: list]) : iterator()`**
+- **`wax.csv.records(waxCsv [, head: list]) : iterator()`**
+- **`waxCsv:records([head: list]) : iterator()`**
 
 
 
@@ -200,20 +200,20 @@ like any subsequent record.
 When a value or header is not found to its counterpart then the value is
 not added to the retrieved record table.
 
-Like `wax.csv.lists` each time this function is called against CsvHandler,
+Like `wax.csv.lists` each time this function is called against waxCsv,
 this userdata will be reset and the file reopened.
 
 ###### wax.csv.close
-- **`wax.csv.close( CsvHandler )`**
-- **`CsvHandler:close() : boolean`**
+- **`wax.csv.close( waxCsv )`**
+- **`waxCsv:close() : boolean`**
 
 
-Close a opened `CsvHandler` and returns true.
-If the `CsvHandler` is already closed, returns false.
+Close a opened `waxCsv` and returns true.
+If the `waxCsv` is already closed, returns false.
 
 ```lua
-    local csv = require 'wax.csv'
-    local handler = csv.open(file)
-    assert(handler:close() == true)
-    assert(handler:close() == false)
+  	local csv = require 'wax.csv'
+  	local handler = csv.open(file)
+  	assert(handler:close() == true)
+  	assert(handler:close() == false)
 ```

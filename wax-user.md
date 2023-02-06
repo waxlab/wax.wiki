@@ -20,16 +20,16 @@ If called without arguments, retrieves the current system user id.
 Returns the user id number on success or nil otherwise
 
 ```lua
-    local uid = wax.user.id()
-    assert( type(uid) == "number")
-    assert( uid >= 0 )
-    if uid ~= 0 then
-      assert( wax.user.id("root") == 0 )
-    else
-      assert( wax.user.id("testuser") == 2000 )
-    end
-    assert( wax.user.id("") == nil )
-    assert( wax.user.id("Some invalid user name") == nil )
+  	local uid = wax.user.id()
+  	assert( type(uid) == "number")
+  	assert( uid >= 0 )
+  	if uid ~= 0 then
+  		assert( wax.user.id("root") == 0 )
+  	else
+  		assert( wax.user.id("testuser") == 2000 )
+  	end
+  	assert( wax.user.id("") == nil )
+  	assert( wax.user.id("Some invalid user name") == nil )
 ```
 
 
@@ -42,16 +42,16 @@ If called without arguments, retrieves the current system user id.
 Returns the user name string on success or nil otherwise
 
 ```lua
-    if wax.user.id() == 0 then
-      assert( wax.user.name() == "root" )
-      assert( wax.user.name(2000) == "testuser" )
-    else
-      assert( wax.user.name() ~= "root" )
-      assert( wax.user.name(0) == "root" )
-    end
+  	if wax.user.id() == 0 then
+  		assert( wax.user.name() == "root" )
+  		assert( wax.user.name(2000) == "testuser" )
+  	else
+  		assert( wax.user.name() ~= "root" )
+  		assert( wax.user.name(0) == "root" )
+  	end
 
-    assert( wax.user.name(65536) == nil)    -- Linux < 2.4 until 65535
-    assert( wax.user.name(10^9 * 5) == nil) -- Linux >= 2.4 until 4 billion
+  	assert( wax.user.name(65536) == nil)    -- Linux < 2.4 until 65535
+  	assert( wax.user.name(10^9 * 5) == nil) -- Linux >= 2.4 until 4 billion
 ```
 
 
@@ -65,20 +65,20 @@ If called with user argument of type string, retrieves by user name.
 Returns the user home directory name on success or nil otherwise
 
 ```lua
-    local homedir = wax.user.home()
-    assert( type(homedir) == "string" and #homedir > 0)
+  	local homedir = wax.user.home()
+  	assert( type(homedir) == "string" and #homedir > 0)
 
-    if wax.user.id() == 0 then
-      assert(wax.user.home() == "/root")
-      assert(wax.user.home("testuser") == "/home/testuser")
-      assert(wax.user.home(2000) == "/home/testuser")
-    end
+  	if wax.user.id() == 0 then
+  		assert(wax.user.home() == "/root")
+  		assert(wax.user.home("testuser") == "/home/testuser")
+  		assert(wax.user.home(2000) == "/home/testuser")
+  	end
 
-    assert(wax.user.home(0) == "/root")
-    assert(wax.user.home("root") == "/root")
+  	assert(wax.user.home(0) == "/root")
+  	assert(wax.user.home("root") == "/root")
 
-    assert(wax.user.home(10^9 * 5) == nil)
-    assert(wax.user.home("some inexistent user") == nil)
+  	assert(wax.user.home(10^9 * 5) == nil)
+  	assert(wax.user.home("some inexistent user") == nil)
 ```
 
 
@@ -92,23 +92,23 @@ If called with user argument of type string, retrieves by user name.
 Returns the shell path string (ex. "/bin/bash") on success or nil otherwise
 
 ```lua
-    local sh = wax.user.shell()
-    assert( type(sh) == "string" )
-    assert( #sh > 0 )
+  	local sh = wax.user.shell()
+  	assert( type(sh) == "string" )
+  	assert( #sh > 0 )
 
-    sh = wax.user.shell(0)
-    assert( type(sh) == "string" )
-    assert( #sh > 0 )
+  	sh = wax.user.shell(0)
+  	assert( type(sh) == "string" )
+  	assert( #sh > 0 )
 
-    sh = wax.user.shell("testuser")
-    if sh then
-      assert(type(sh) == "string")
-      assert(#sh > 0)
-      assert(sh == wax.user.shell(2000))
-    end
+  	sh = wax.user.shell("testuser")
+  	if sh then
+  		assert(type(sh) == "string")
+  		assert(#sh > 0)
+  		assert(sh == wax.user.shell(2000))
+  	end
 
-    assert(wax.user.shell(10^9 * 5) == nil)
-    assert(wax.user.shell("some inexistent user") == nil)
+  	assert(wax.user.shell(10^9 * 5) == nil)
+  	assert(wax.user.shell("some inexistent user") == nil)
 ```
 
 
@@ -122,28 +122,28 @@ If called with user argument of type string, retrieves by user name.
 Returns a list with group ids on success or nil otherwise
 
 ```lua
-    local groups
+  	local groups
 
-    groups = wax.user.groups()
-    assert(#groups > 0)
-    for _, groupId in ipairs(groups) do
-      assert( type(groupId ) == "number" and groupId >= 0)
-    end
+  	groups = wax.user.groups()
+  	assert(#groups > 0)
+  	for _, groupId in ipairs(groups) do
+  		assert( type(groupId ) == "number" and groupId >= 0)
+  	end
 
-    groups = wax.user.groups("root")
-    assert(#groups > 0)
-    for _, groupId in ipairs(groups) do
-      assert( type(groupId ) == "number" and groupId >= 0)
-    end
+  	groups = wax.user.groups("root")
+  	assert(#groups > 0)
+  	for _, groupId in ipairs(groups) do
+  		assert( type(groupId ) == "number" and groupId >= 0)
+  	end
 
-    if wax.user.id("testuser") then
-      groups = wax.user.groups("testuser")
-      assert(#groups > 0)
-      for _, groupId in ipairs(groups) do
-        assert( type(groupId ) == "number" and groupId >= 0)
-      end
-    end
+  	if wax.user.id("testuser") then
+  		groups = wax.user.groups("testuser")
+  		assert(#groups > 0)
+  		for _, groupId in ipairs(groups) do
+  			assert( type(groupId ) == "number" and groupId >= 0)
+  		end
+  	end
 
-    assert( wax.user.groups(10^9 * 5) == nil)
-    assert( wax.user.groups("some inexistent user") == nil)
+  	assert( wax.user.groups(10^9 * 5) == nil)
+  	assert( wax.user.groups("some inexistent user") == nil)
 ```

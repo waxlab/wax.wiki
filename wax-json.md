@@ -32,9 +32,9 @@ Convert the `jsonstr` string into a Lua table.
   assert(json.decode[[false]] == false)
 
   local object = json.decode([[{
-    "str":"A string", "num":10.667, "int":70999,
-    "boot": true, "boof": false, "nul":null,
-    "arr":["a", "b"], "obj":{"k":"v"}
+  	"str":"A string", "num":10.667, "int":70999,
+  	"boot": true, "boof": false, "nul":null,
+  	"arr":["a", "b"], "obj":{"k":"v"}
   }]])
   assert(object.str   == 'A string')
   assert(object.num   == 10.667)

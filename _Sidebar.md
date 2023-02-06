@@ -8,6 +8,7 @@
 - [wax.html - HTML handling](wax-html)
 - [wax.json](wax-json)
 - [wax.os](wax-os)
+- [wax.sql](wax-sql)
 - [wax.table](wax-table)
 - [wax.template](wax-template)
 - [wax](wax)
